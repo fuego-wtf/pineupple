@@ -1,0 +1,35 @@
+{
+  "name": "pineupple",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run lint && npm run build",
+    "smoke": "node -e \"const base=(process.env.SMOKE_URL||'http://127.0.0.1:3000').replace(/\\/$/,'');const routes=['/','/plans','/contact'];const timeoutMs=Number(process.env.SMOKE_TIMEOUT_MS||8000);const run=async()=>{for(const route of routes){const url=base+route;const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),timeoutMs);let response;try{response=await fetch(url,{signal:controller.signal,redirect:'follow'});}finally{clearTimeout(timeout);}if(!response.ok){throw new Error('[smoke] fail '+url+' -> '+response.status);}const html=await response.text();if(!/pineupple/i.test(html)){throw new Error('[smoke] content check failed at '+url);}console.log('[smoke] ok '+route+' ('+response.status+')');}console.log('[smoke] all routes healthy');};run().catch((error)=>{const message=error instanceof Error?error.message:String(error);console.error(message);process.exit(1);});\"",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
+  },
+  "dependencies": {
+    "next": "16.2.4",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@opennextjs/cloudflare": "^1.19.1",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.4",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "wrangler": "^4.83.0"
+  }
+}
