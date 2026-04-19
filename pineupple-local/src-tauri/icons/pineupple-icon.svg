@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none">
+  <defs>
+    <linearGradient id="paper" x1="160" y1="100" x2="860" y2="940" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F7F3EC"/>
+      <stop offset="1" stop-color="#EFE8DD"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="512" y1="140" x2="512" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#EB6A4F"/>
+      <stop offset="1" stop-color="#DB4F34"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="62" y="62" width="900" height="900" rx="224" fill="url(#paper)"/>
+  <rect x="62" y="62" width="900" height="900" rx="224" stroke="#D8CEBE" stroke-width="20"/>
+
+  <g stroke="url(#leaf)" stroke-width="36" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M512 340V154"/>
+    <path d="M512 340L420 196"/>
+    <path d="M512 340L604 196"/>
+    <path d="M512 340L356 260"/>
+    <path d="M512 340L668 260"/>
+  </g>
+
+  <ellipse cx="512" cy="620" rx="230" ry="292" stroke="#17181D" stroke-width="44"/>
+
+  <g stroke="#17181D" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+    <path d="M316 520L512 676L708 520"/>
+    <path d="M316 676L512 832L708 676"/>
+  </g>
+
+  <circle cx="512" cy="620" r="28" fill="#17181D" opacity="0.75"/>
+</svg>
