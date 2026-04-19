@@ -11,13 +11,13 @@ const mlxSetup = [
   "brew install uv",
   "uv tool install mlx-lm",
   "mlx_lm.generate --help",
-  "mlx_lm.generate --model google/gemma-3-4b-it --prompt \"READY\" --max-tokens 8",
+  "mlx_lm.generate --model <gemma-4-mlx-repo-or-local-path> --prompt \"READY\" --max-tokens 8",
 ];
 
 const llamaSetup = [
   "brew install llama.cpp",
   "mkdir -p ~/Models/gemma",
-  "# put your Gemma GGUF file here, e.g. ~/Models/gemma/gemma-3-4b-it-Q4_K_M.gguf",
+  "# put your Gemma 4 GGUF file here, e.g. ~/Models/gemma/gemma-4b-it-Q4_K_M.gguf",
   "llama-cli -m ~/Models/gemma/<your-model>.gguf -p \"READY\" -n 8 --no-display-prompt",
 ];
 
